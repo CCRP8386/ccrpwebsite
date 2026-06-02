@@ -1,0 +1,1209 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+<title>CCRP - Củ Chi Roleplay</title>
+
+<style>
+    @keyframes rgbText{
+
+0%{
+background-position:0% 50%;
+}
+
+100%{
+background-position:100% 50%;
+}
+
+}
+
+*{
+margin:0;
+padding:0;
+box-sizing:border-box;
+font-family:'Segoe UI',sans-serif;
+}
+
+body{
+display:flex;
+min-height:100vh;
+color:white;
+
+background:linear-gradient(
+-45deg,
+#020617,
+#0f172a,
+#1e293b,
+#111827
+);
+
+background-size:400% 400%;
+
+animation:bgMove 15s ease infinite;
+}
+
+@keyframes bgMove{
+
+0%{
+background-position:0% 50%;
+}
+
+50%{
+background-position:100% 50%;
+}
+
+100%{
+background-position:0% 50%;
+}
+
+}
+
+.sidebar{
+width:260px;
+background:#111827;
+height:100vh;
+position:fixed;
+left:0;
+top:0;
+color:white;
+box-shadow:0 0 20px rgba(0,0,0,.2);
+}
+
+.logo{
+padding:25px;
+font-size:30px;
+font-weight:bold;
+text-align:center;
+border-bottom:1px solid rgba(255,255,255,.1);
+}
+
+.menu button{
+width:100%;
+padding:18px 25px;
+border:none;
+background:none;
+color:white;
+font-size:16px;
+text-align:left;
+cursor:pointer;
+transition:.3s;
+}
+
+.menu button:hover{
+background:#1e293b;
+padding-left:35px;
+color:#60a5fa;
+}
+
+.content{
+margin-left:260px;
+width:100%;
+padding:40px;
+}
+
+.page{
+display:none;
+animation:fadeIn .4s ease;
+}
+
+.active{
+display:block;
+}
+
+.hero{
+background:#1e293b;
+padding:30px;
+border-radius:15px;
+box-shadow:0 8px 25px rgba(0,0,0,.4);
+border:1px solid #334155;
+
+
+transition:.3s;
+}
+
+.hero:hover{
+transform:translateY(-5px);
+}
+
+.hero h1{
+font-size:32px;
+font-weight:bold;
+
+background:linear-gradient(
+90deg,
+#ff0000,
+#ff7f00,
+#ffff00,
+#00ff00,
+#00ffff,
+#0000ff,
+#8b00ff,
+#ff0000
+);
+
+background-size:400% 400%;
+
+-webkit-background-clip:text;
+-webkit-text-fill-color:transparent;
+
+animation:rgbText 6s linear infinite;
+}
+
+.hero p{
+color:#6b7280;
+}
+
+textarea,
+input{
+width:100%;
+padding:15px;
+margin-top:15px;
+
+background:#0f172a;
+color:white;
+
+border:1px solid #334155;
+border-radius:12px;
+
+font-size:15px;
+outline:none;
+
+transition:0.2s;
+}
+
+input::placeholder,
+textarea::placeholder{
+color:#94a3b8;
+}
+
+input:focus,
+textarea:focus{
+border-color:#3b82f6;
+box-shadow:0 0 15px rgba(59,130,246,.3);
+}
+
+textarea:focus,
+input:focus{
+border-color:#2563eb;
+}
+
+.send-btn{
+transition:.2s;
+margin-top:15px;
+background:#2563eb;
+color:white;
+border:none;
+padding:14px 25px;
+border-radius:10px;
+cursor:pointer;
+font-size:15px;
+font-weight:bold;
+}
+
+.send-btn:hover{
+transform:translateY(-3px);
+}
+
+.send-btn:active{
+transform:scale(.95);
+}
+
+.center-page{
+display:flex;
+justify-content:center;
+align-items:center;
+height:calc(100vh - 80px);
+}
+
+.login-box{
+max-width:500px;
+width:100%;
+}
+
+.admin-card:hover{
+
+transform:translateY(-5px);
+
+border-color:#60a5fa;
+
+box-shadow:
+0 0 15px rgba(96,165,250,.3);
+
+}
+
+
+
+
+.admin-title{
+font-size:18px;
+font-weight:bold;
+margin-bottom:10px;
+}
+
+.badge{
+display:inline-block;
+padding:6px 12px;
+border-radius:8px;
+color:white;
+font-size:13px;
+margin-bottom:10px;
+}
+
+.idea{
+background:#16a34a;
+}
+
+.report{
+background:#dc2626;
+}
+
+.delete-all-btn{
+background:#dc2626;
+color:white;
+border:none;
+padding:12px 20px;
+border-radius:10px;
+cursor:pointer;
+font-weight:bold;
+margin-top:15px;
+}
+
+.delete-all-btn:hover{
+background:#b91c1c;
+}
+
+@keyframes fadeIn{
+
+from{
+opacity:0;
+transform:translateY(15px);
+}
+
+to{
+opacity:1;
+transform:translateY(0);
+}
+
+}
+
+.topbar{
+position:fixed;
+top:15px;
+right:20px;
+display:flex;
+gap:10px;
+z-index:9999;
+align-items:center;
+}
+
+.top-btn{
+background:#2563eb;
+color:white;
+border:none;
+padding:10px 18px;
+border-radius:10px;
+cursor:pointer;
+font-weight:bold;
+}
+
+.top-btn:hover{
+background:#3b82f6;
+}
+
+#userDisplay{
+color:#22c55e;
+font-weight:bold;
+font-size:15px;
+}
+
+.popup-overlay{
+position:fixed;
+top:0;
+left:0;
+width:100%;
+height:100%;
+background:rgba(0,0,0,.6);
+display:none;
+justify-content:center;
+align-items:center;
+z-index:99999;
+}
+
+.popup-box{
+background:#1e293b;
+padding:30px;
+border-radius:15px;
+width:420px;
+max-width:90%;
+text-align:center;
+border:1px solid #334155;
+
+animation:popupBounce .45s ease;
+}
+
+.popup-box h2{
+margin-bottom:15px;
+color:white;
+}
+
+.popup-icon-success{
+width:90px;
+height:90px;
+margin:auto;
+border-radius:50%;
+background:#22c55e;
+color:white;
+font-size:50px;
+line-height:90px;
+font-weight:bold;
+}
+
+.popup-icon-error{
+width:90px;
+height:90px;
+margin:auto;
+border-radius:50%;
+background:#ef4444;
+color:white;
+font-size:50px;
+line-height:90px;
+font-weight:bold;
+}
+
+@keyframes popupBounce{
+
+0%{
+opacity:0;
+transform:translateY(-80px) scale(.7);
+}
+
+50%{
+opacity:1;
+transform:translateY(15px) scale(1.05);
+}
+
+70%{
+transform:translateY(-8px) scale(.98);
+}
+
+100%{
+transform:translateY(0) scale(1);
+}
+
+}
+
+@keyframes popupClose{
+
+0%{
+opacity:1;
+transform:translateY(0) scale(1);
+}
+
+100%{
+opacity:0;
+transform:translateY(-40px) scale(.8);
+}
+
+}
+
+.home-banner{
+margin-top:20px;
+margin-bottom:20px;
+width:100%;
+overflow:hidden;
+border-radius:15px;
+border:2px solid #334155;
+box-shadow:0 0 20px rgba(0,0,0,.4);
+}
+
+.home-banner img{
+width:100%;
+display:block;
+border-radius:15px;
+transition:.4s;
+}
+
+.home-banner img:hover{
+transform:scale(1.03);
+}
+
+.home-banner{
+    margin-top:20px;
+    margin-bottom:20px;
+    width:100%;
+    overflow:hidden;
+    border-radius:15px;
+    border:2px solid #3b82f6;
+
+    box-shadow:
+    0 0 15px rgba(59,130,246,.4),
+    0 0 30px rgba(59,130,246,.2);
+}
+
+</style>
+<link rel="icon" type="image/png" href="https://media.discordapp.net/attachments/1485598174847565877/1504704652745113801/Picsart_26-04-25_10-06-49-953.jpg?ex=6a1f0729&is=6a1db5a9&hm=db236e4a3c6f17f88282450e148b1d13656fc95b4dc3a2058d8ea005bceac610&=&format=webp&width=847&height=847">
+</head>
+
+<body>
+
+<div class="topbar">
+
+<button
+id="registerBtn"
+class="top-btn"
+onclick="openRegister()">
+Đăng ký
+</button>
+
+<button
+id="loginBtn"
+class="top-btn"
+onclick="openLogin()">
+Đăng nhập
+</button>
+
+<div
+id="userInfo"
+style="display:none;align-items:center;gap:10px;">
+
+<span style="font-size:22px;">
+👤
+</span>
+
+<span id="userDisplay"></span>
+
+<button
+class="top-btn"
+onclick="logoutUser()">
+Đăng xuất
+</button>
+
+</div>
+
+</div>
+
+<div class="sidebar">
+
+<div class="logo">
+CCRP - Củ Chi Roleplay
+</div>
+
+<div class="menu">
+
+<button onclick="showPage('home')">
+ Trang chủ
+</button>
+
+<button onclick="showPage('idea')">
++ Ý tưởng phát triển
+</button>
+
+<button onclick="showPage('report')">
++ Khiếu nại - Tố cáo
+</button>
+
+
+</div>
+
+</div>
+
+<div class="content">
+    <div id="home" class="page active">
+
+<div class="hero">
+
+<h1> Chào mừng đến với CCRP</h1>
+
+<br>
+
+<p style="font-size:18px;line-height:1.8;">
+
+Chào mừng bạn đã đến với website chính thức của
+<b>Map CCRP - Củ Chi Roleplay</b>.
+
+<br><br>
+
+Đây là nơi để bạn nêu ý kiến nhằm phát triển game ngày càng tốt hơn.
+
+<br><br>
+
+Ngoài ra, website còn hỗ trợ người chơi gửi khiếu nại và tố cáo những người chơi vi phạm luật của map.
+
+<br><br>
+
+Bạn có thể sử dụng website này để:
+
+<br><br>
+
++ Gửi ý tưởng phát triển game.
+
+<br>
+
++ Đóng góp ý kiến xây dựng cộng đồng.
+
+<br>
+
++ Tố cáo người chơi phá game.
+
+<br>
+
++ Tố cáo người chơi sử dụng Hack.
+
+<br>
+
++ Tố cáo người chơi sử dụng Cheat.
+
+<br>
+
++ Tố cáo người chơi lợi dụng lỗi game.
+
+<br>
+
++ Hỗ trợ đội ngũ Admin xử lý các trường hợp vi phạm.
+
+<br><br>
+
+Mọi thông tin bạn gửi sẽ được đội ngũ CCRP xem xét và xử lý.
+
+<br><br>
+
+Cảm ơn bạn đã đồng hành cùng
+<b>CCRP - Củ Chi Roleplay</b>.
+
+<div class="home-banner">
+    <img
+    src="c:\Users\NGOC SANG\Pictures\Screenshots\Screenshot 2026-06-02 170134.png"
+    alt="CCRP Banner">
+</div>
+
+<div class="home-banner">
+    <img
+    src="c:\Users\NGOC SANG\Pictures\Screenshots\Screenshot 2026-05-22 005436.png"
+    alt="CCRP Banner">
+</div>
+
+<div class="home-banner">
+    <img
+    src="c:\Users\NGOC SANG\Pictures\Screenshots\Screenshot 2026-06-02 170548.png"
+    alt="CCRP Banner">
+</div>
+
+<div class="home-banner">
+    <img
+    src="c:\Users\NGOC SANG\Pictures\Screenshots\Screenshot 2026-05-22 004429.png"
+    alt="CCRP Banner">
+</div>
+
+<div class="home-banner">
+    <img
+    src="c:\Users\NGOC SANG\Pictures\Screenshots\Screenshot 2026-05-22 005013.png"
+    alt="CCRP Banner">
+</div>
+
+
+
+</p>
+
+</div>
+
+</div>
+
+<div id="idea" class="page">
+
+<div class="hero">
+
+<h1>Ý tưởng phát triển</h1>
+
+<p>
+Gửi ý tưởng của bạn để giúp CCRP phát triển tốt hơn.
+</p>
+
+<textarea
+id="ideaText"
+rows="8"
+placeholder="Nhập ý tưởng tại đây..."></textarea>
+
+<button
+class="send-btn"
+onclick="sendIdea()">
+Gửi Ý Tưởng
+</button>
+
+</div>
+
+</div>
+
+<div id="report" class="page">
+
+<div class="hero">
+
+<h1>Khiếu nại - Tố cáo</h1>
+
+<p>
+Gửi khiếu nại hoặc tố cáo của bạn (ghi rõ username người muốn tố cáo).
+</p>
+
+<textarea
+id="reportText"
+rows="8"
+placeholder="Nhập nội dung khiếu nại..."></textarea>
+
+<button
+class="send-btn"
+onclick="sendReport()">
+Gửi Khiếu Nại
+</button>
+
+</div>
+
+</div>
+
+<div id="adminLogin" class="page">
+
+<div class="center-page">
+
+<div class="hero login-box">
+
+<h1>Đăng nhập Admin</h1>
+
+<input
+id="username"
+placeholder="Tên đăng nhập">
+
+<input
+id="password"
+type="password"
+placeholder="Mật khẩu">
+
+<button
+class="send-btn"
+onclick="loginAdmin()">
+Đăng nhập
+</button>
+
+<p
+id="loginMessage"
+style="margin-top:10px;">
+</p>
+
+</div>
+
+</div>
+
+</div>
+
+<div id="adminPanel" class="page">
+
+<div class="hero">
+
+<h1>Trang Quản Lý CCRP</h1>
+
+<button
+class="delete-all-btn"
+onclick="deleteAllData()">
+🗑️ Xóa tất cả ý tưởng & khiếu nại
+</button>
+
+<br><br>
+
+<div id="adminData"></div>
+
+</div>
+
+</div>
+
+</div>
+
+<script>
+
+function showPage(id){
+
+document.querySelectorAll(".page")
+.forEach(page=>{
+page.classList.remove("active");
+});
+
+document.getElementById(id)
+.classList.add("active");
+
+}
+
+function loginAdmin(){
+
+let user=
+document.getElementById("username").value;
+
+let pass=
+document.getElementById("password").value;
+
+if(user==="sangdz74" && pass==="sangdz"){
+
+showPage("adminPanel");
+
+loadAdminData();
+
+}else{
+
+document.getElementById("loginMessage")
+.innerHTML=
+"<span style='color:red'>Sai tài khoản hoặc mật khẩu!</span>";
+
+}
+
+}
+
+function sendIdea(){
+
+if(!currentUser){
+
+showError(
+"Bạn cần đăng nhập để gửi ý tưởng."
+);
+
+return;
+
+}
+
+let text=
+document.getElementById("ideaText").value;
+
+if(text.trim()===""){
+alert("Vui lòng nhập nội dung!");
+return;
+}
+
+let data=
+JSON.parse(localStorage.getItem("ccrpData"))||[];
+
+data.push({
+
+type:"Ý tưởng phát triển",
+player:currentUser.display,
+content:text,
+time:new Date().toLocaleString()
+
+});
+
+localStorage.setItem(
+"ccrpData",
+JSON.stringify(data)
+);
+
+document.getElementById("ideaText").value="";
+
+showSuccess(
+"Đã gửi thành công",
+"Cảm ơn bạn đã gửi ý kiến. Chúng tôi đã nhận được thông tin từ bạn."
+);
+
+}
+
+function sendReport(){
+
+
+
+let text=
+document.getElementById("reportText").value;
+
+if(text.trim()===""){
+alert("Vui lòng nhập nội dung!");
+return;
+}
+
+let data=
+JSON.parse(localStorage.getItem("ccrpData"))||[];
+
+data.push({
+
+type:"Khiếu nại / Tố cáo",
+player:currentUser.display,
+content:text,
+time:new Date().toLocaleString()
+
+});
+
+localStorage.setItem(
+"ccrpData",
+JSON.stringify(data)
+);
+
+document.getElementById("reportText").value="";
+
+showSuccess(
+"Đã gửi thành công",
+"Cảm ơn bạn đã gửi khiếu nại. Chúng tôi đã nhận được thông tin từ bạn."
+);
+
+}
+
+function loadAdminData(){
+
+let box=
+document.getElementById("adminData");
+
+let data=
+JSON.parse(localStorage.getItem("ccrpData"))||[];
+
+if(data.length===0){
+
+box.innerHTML=
+"<h3>Chưa có dữ liệu.</h3>";
+
+return;
+
+}
+
+let html="";
+
+data.slice().reverse().forEach(item=>{
+
+let badgeClass=
+item.type==="Ý tưởng phát triển"
+? "idea"
+: "report";
+
+html+=`
+
+<div class="admin-card">
+
+<div class="admin-title">
+${item.player}
+</div>
+
+<span class="badge ${badgeClass}">
+${item.type}
+</span>
+
+<p>
+${item.content}
+</p>
+
+<br>
+
+<small>
+${item.time}
+</small>
+
+</div>
+
+`;
+
+});
+
+box.innerHTML=html;
+
+}
+
+function deleteAllData(){
+
+if(confirm(
+"Bạn có chắc muốn xóa toàn bộ dữ liệu không?"
+)){
+
+localStorage.removeItem("ccrpData");
+
+loadAdminData();
+
+alert("Đã xóa toàn bộ dữ liệu!");
+
+}
+
+}
+
+let currentUser = null;
+
+function openRegister(){
+document.getElementById("registerModal").style.display="flex";
+}
+
+function openLogin(){
+document.getElementById("loginModal").style.display="flex";
+}
+
+function registerAccount(){
+
+let display=document.getElementById("regDisplay").value;
+let user=document.getElementById("regUser").value;
+let pass=document.getElementById("regPass").value;
+
+if(!display || !user || !pass) return;
+
+let users=JSON.parse(localStorage.getItem("users"))||[];
+
+users.push({
+display:display,
+user:user,
+pass:pass
+});
+
+localStorage.setItem(
+"users",
+JSON.stringify(users)
+);
+
+document.getElementById("registerModal").style.display="none";
+
+showSuccess(
+"Đăng ký thành công",
+"Tài khoản đã được tạo thành công."
+);
+
+}
+
+function loginAccountUser(){
+
+document.getElementById("registerBtn")
+.style.display="none";
+
+document.getElementById("loginBtn")
+.style.display="none";
+
+document.getElementById("userInfo")
+.style.display="flex";
+
+let user=document.getElementById("loginUser").value;
+let pass=document.getElementById("loginPass").value;
+if(user==="sangdz74" && pass==="sangdz"){
+
+document.getElementById("loginModal")
+.style.display="none";
+
+showSuccess(
+"Đăng nhập thành công",
+"Chào mừng Admin."
+);
+
+showPage("adminPanel");
+
+loadAdminData();
+
+return;
+
+}
+
+let users=JSON.parse(localStorage.getItem("users"))||[];
+
+let found=users.find(
+u=>u.user===user && u.pass===pass
+);
+
+if(found){
+
+currentUser=found;
+
+document.getElementById("userDisplay").innerText=
+found.display;
+
+document.getElementById("loginModal").style.display="none";
+
+showSuccess(
+"Đăng nhập thành công",
+"Chào mừng "+found.display
+);
+
+}else{
+
+showError(
+"Sai tài khoản hoặc mật khẩu."
+);
+
+}
+
+}
+
+function showSuccess(title,message){
+
+document.getElementById("successTitle").innerText=title;
+document.getElementById("successMessage").innerText=message;
+
+document.getElementById("successModal").style.display="flex";
+
+}
+
+function closeSuccess(){
+
+let modal=
+document.getElementById("successModal");
+
+let box=
+modal.querySelector(".popup-box");
+
+box.style.animation=
+"popupClose .25s ease";
+
+setTimeout(()=>{
+
+modal.style.display="none";
+
+box.style.animation=
+"popupBounce .45s ease";
+
+},250);
+
+}
+
+function showError(message){
+
+document.getElementById("errorMessage").innerText=message;
+
+document.getElementById("errorModal").style.display="flex";
+
+}
+
+function closeError(){
+
+let modal=
+document.getElementById("errorModal");
+
+let box=
+modal.querySelector(".popup-box");
+
+box.style.animation=
+"popupClose .25s ease";
+
+setTimeout(()=>{
+
+modal.style.display="none";
+
+box.style.animation=
+"popupBounce .45s ease";
+
+},250);
+
+}
+
+function logoutUser(){
+
+currentUser=null;
+
+document.getElementById("registerBtn")
+.style.display="inline-block";
+
+document.getElementById("loginBtn")
+.style.display="inline-block";
+
+document.getElementById("userInfo")
+.style.display="none";
+
+showSuccess(
+"Đăng xuất thành công",
+"Bạn đã đăng xuất khỏi tài khoản."
+);
+
+}
+
+const banners=[
+"anh1.jpg",
+"anh2.jpg",
+"anh3.jpg"
+];
+
+let bannerIndex=0;
+
+setInterval(()=>{
+
+bannerIndex++;
+
+if(bannerIndex>=banners.length){
+bannerIndex=0;
+}
+
+document.getElementById("bannerImage").src=
+banners[bannerIndex];
+
+},3000);
+
+</script>
+
+<!-- REGISTER -->
+
+<div id="registerModal" class="popup-overlay">
+<div class="popup-box">
+
+<h2>Đăng ký tài khoản</h2>
+
+<input id="regDisplay" placeholder="Tên hiển thị">
+
+<input id="regUser" placeholder="Tài khoản">
+
+<input id="regPass" type="password" placeholder="Mật khẩu">
+
+<button class="send-btn" onclick="registerAccount()">
+Đăng ký
+</button>
+
+</div>
+</div>
+
+<!-- LOGIN -->
+
+<div id="loginModal" class="popup-overlay">
+<div class="popup-box">
+
+<h2>Đăng nhập</h2>
+
+<input id="loginUser" placeholder="Tài khoản">
+
+<input id="loginPass" type="password" placeholder="Mật khẩu">
+
+<button class="send-btn" onclick="loginAccountUser()">
+Đăng nhập
+</button>
+
+</div>
+</div>
+
+<!-- SUCCESS -->
+
+<div id="successModal" class="popup-overlay">
+<div class="popup-box">
+
+<div class="popup-icon-success">
+✓
+</div>
+
+<br>
+
+<h2 id="successTitle">
+Thành công
+</h2>
+
+<p id="successMessage"></p>
+
+<br>
+
+<button class="send-btn" onclick="closeSuccess()">
+OK
+</button>
+
+</div>
+</div>
+
+<!-- ERROR -->
+
+<div id="errorModal" class="popup-overlay">
+<div class="popup-box">
+
+<div class="popup-icon-error">
+✕
+</div>
+
+<br>
+
+<h2>Lỗi</h2>
+
+<p id="errorMessage"></p>
+
+<br>
+
+<button class="send-btn" onclick="closeError()">
+OK
+</button>
+
+</div>
+</div>
+
+</body>
+</html>
